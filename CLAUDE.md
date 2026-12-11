@@ -46,3 +46,5 @@ core/indexer/postings/query code — it explains segments, merges, DocId, fast f
   (`gh pr create --repo Svetleo/tantivy`).
 - `.claude/settings.json` has a hook that formats each edited `.rs` file with nightly rustfmt, using the owning crate's
   edition.
+- A Stop hook (`.claude/hooks/stop-clippy.sh`) runs `cargo clippy --tests` on the crates with uncommitted `.rs`
+  changes and blocks once on errors; it skips when nothing changed since its last check.
