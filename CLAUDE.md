@@ -40,7 +40,8 @@ core/indexer/postings/query code — it explains segments, merges, DocId, fast f
 
 ## Git workflow
 - This is a standalone fork: `origin` = Svetleo/tantivy. Changes are never sent to quickwit-oss/tantivy and it is
-  not synced from there — never push to, pull from or open PRs/issues on the `upstream` remote.
+  not synced from there (there is no `upstream` remote) — never push to, pull from or open PRs/issues on
+  quickwit-oss/tantivy.
 - Work on branches off `main`; push to `origin`; PRs (if any) go to `Svetleo/tantivy`
   (`gh pr create --repo Svetleo/tantivy`).
 - `.claude/settings.json` has a hook that formats each edited `.rs` file with nightly rustfmt, using the owning crate's
