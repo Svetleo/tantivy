@@ -42,8 +42,11 @@ core/indexer/postings/query code — it explains segments, merges, DocId, fast f
 - This is a standalone fork: `origin` = Svetleo/tantivy. Changes are never sent to quickwit-oss/tantivy and it is
   not synced from there (there is no `upstream` remote) — never push to, pull from or open PRs/issues on
   quickwit-oss/tantivy.
-- Work on branches off `main`; push to `origin`; PRs (if any) go to `Svetleo/tantivy`
-  (`gh pr create --repo Svetleo/tantivy`).
+- **All changes go through PRs. Never commit or push directly to `main`.** For each change:
+  1. `git checkout main && git pull origin main`, then `git checkout -b <short-kebab-name>`.
+  2. Commit on the branch; run the `tantivy-ci` skill (at least `quick`) before opening the PR.
+  3. `git push -u origin <branch>`, then `gh pr create --repo Svetleo/tantivy --base main`.
+  4. Merge only when the user says so.
 - `.claude/settings.json` has a hook that formats each edited `.rs` file with nightly rustfmt, using the owning crate's
   edition.
 - A Stop hook (`.claude/hooks/stop-clippy.sh`) runs `cargo clippy --tests` on the crates with uncommitted `.rs`
